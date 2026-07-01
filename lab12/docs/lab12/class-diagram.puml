@@ -1,0 +1,42 @@
+@startuml
+
+class Exercise{
+ - description: String
+ - duration: int
+ + getDescription(): String
+ + getDuration: int
+}
+
+class Workout{
+ - name: String
+ - type: String
+ - exercises: List<Exercise>
+ - isCompleted: boolean
+ + getName(): String
+ + getType(): String
+ + getExercises(): List<Exercise>
+ + isCompleted(): boolean
+ + getExercisesCount() long
+ + complete(): void
+ + getDuration(): int
+}
+
+class ProgressEntry{
+ - workouts: List<Workout>
+ - date: LocalDate
+ + getAllWorkouts(): List<Workout>
+ + totalDuration(): int
+ + getWorkoutsByType(String): List<Workout>
+ + getWorkoutsSortByDuration(): List<Workout>
+ + getWorkoutsGroupedByType(): Map<String, List<Workout>>
+ + getLongestWorkout(): Optional<Workout>
+ + completeWorkout(Workout): void
+ + progress(): double
+ + workoutsInfo(): List<String>
+ + durationToString(int): String
+}
+
+ProgressEntry o--> Workout: 1 : 0...n
+Workout o--> Exercise: 1 : 0...n
+
+@enduml

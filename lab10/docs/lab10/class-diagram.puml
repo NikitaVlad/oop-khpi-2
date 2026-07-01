@@ -1,0 +1,52 @@
+@startuml
+
+class Patient{
+ - name: String
+ + getName(): String
+ + toString(): String
+}
+
+class Prescription{
+ - name: String
+ - dose: String
+ + getName(): String
+ + getDose(): String
+ + toString(): String
+}
+
+class Visit{
+ - patient: patient
+ - time: LocalDateTime
+ - prescription: Prescription
+ + getPatient(): Patient
+ + getTime(): LocalDateTime
+ + getPrescription(): Prescription
+ + toString(): String
+}
+
+class MedicalRegister<T>{
+ - items: T[]
+ - size: int
+ - capacity: int
+ + size(): int
+ + isEmpty(): boolean
+ + capacity(): int
+ + add(T): void
+ + remove(int): T
+ + get(int): T
+ + resize(): void
+ + iterator(): Iterator<T>
+}
+
+class MedicalRegisterIterator{
+ - currentIndex: int
+ + hasNext(): boolean
+ + next(): T
+}
+
+MedicalRegister -right-> MedicalRegisterIterator: "містить"
+MedicalRegister *--> Visit: 1 : 0...n
+Visit o--> Patient: 0...n : 1
+Visit o--> Prescription: 0...n : 1
+
+@enduml

@@ -1,0 +1,10 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="BaseSuite">
+    <test name="AllTests">
+        <classes>
+            <class name="ua.khpi.oop.lab04.CarTestNG"/>
+            <class name="ua.khpi.oop.lab04.ClientTestNG"/>
+            <class name="ua.khpi.oop.lab04.RentalTestNG"/>
+        </classes>
+    </test>
+</suite>

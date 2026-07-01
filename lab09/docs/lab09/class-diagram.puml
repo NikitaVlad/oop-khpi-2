@@ -1,0 +1,45 @@
+@startuml
+
+class Assignment<TWorker, TTask>{
+ - worker: TWorker
+ - task: TTask
+ - isCompleted: boolean
+ + complete(): void
+ + getWorker(): TWorker
+ + getTask(): TTask
+ + toString(): String
+}
+
+class Developer{
+ - id: String
+ - name: String
+ + getId(): String
+ + getName(): String
+ + toString(): String
+}
+
+class Task{
+ - description: String
+ + description(): String
+ + toString(): String
+}
+
+class Sprint{
+ - name: String
+ - tasks: List<String>
+ + addTask(): void
+ + toString(): String
+}
+
+class Main{
+ + findValue(List<T>, T): T
+ + main(String[]): void
+}
+
+Main -.> Assignment
+Assignment o--> Developer: 0...n : 1
+Assignment o--> Sprint: 0...n : 1
+Assignment o--> Task: 0...n : 1
+Sprint *--> Task: 1 : 0...n
+
+@enduml

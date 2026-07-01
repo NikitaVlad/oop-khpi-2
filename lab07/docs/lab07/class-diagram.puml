@@ -1,0 +1,37 @@
+@startuml
+
+interface Publishable{
+ + publish(): String
+}
+
+interface Shareable{
+ + share(String): String
+}
+
+class NewsPost{
+ - title: String
+ - platform: String
+ - published: boolean
+ + publish(): String
+ + share(String): String
+}
+
+class PodcastRelease{
+ - title: String
+ - date: LocalDateTime
+ + publish(): String
+}
+
+class VideoDigest{
+ - videoName: String
+ - shares: int
+ + share(String): String
+ + getShares(): int
+}
+
+Publishable <|-- PodcastRelease
+Publishable <|-- NewsPost
+Shareable <|-- NewsPost
+Shareable <|-- VideoDigest
+
+@enduml

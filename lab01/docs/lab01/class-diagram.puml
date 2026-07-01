@@ -1,0 +1,44 @@
+@startuml
+
+class Car {
+ - id: String
+ - model: String
+ - cost: double
+ - available: boolean
+ + Car(String, String, String, double, boolean)
+ + Car(String, String, String, double)
+ + returnBack(Client): void
+ + assignCar(Client): void
+ + isFree(): boolean
+ + costPerDay(): double
+ + toString(): String
+ + equals(Object): boolean
+ + hashCode(): int
+}
+
+class Passenger{
+ - numOfSeats: int
+ + Passenger(String, String, String, double, boolean, int)
+}
+
+class Cargo{
+ - maxWeight: int
+ + Cargo(String, String, String, double, boolean, int)
+}
+
+class Client{
+ - id: String
+ - fullName: String
+ - cars: int
+ + Client(String, String)
+ + getCars(): int
+ + addCar(): void
+ + removeCar(): void
+ + toString(): String
+}
+
+Car -- Client: зв'язок?
+Car -- Passenger: підтип
+Car -- Cargo: підтип
+
+@enduml

@@ -1,0 +1,34 @@
+@startuml
+
+abstract class Appointment{
+ + patientName: String
+ + doctorName: String
+ + time: LocalDateTime
+ - Appointment(String, String, LocalDateTime)
+ - reassign(LocalDateTime): void
+ - description(): String
+}
+
+class ConsultationAppointment{
+ + topic: String
+ - ConsultationAppointment(String, String, LocalDateTime, String)
+ - description(): String
+}
+
+class DiagnosticAppointment{
+ + procedure: String
+ - DiagnosticAppointment(String, String, LocalDateTime, String)
+ - description(): String
+}
+
+class VaccinationAppointment{
+ + vaccine: String
+ - VaccinationAppointment(String, String, LocalDateTime, String)
+ - description(): String
+}
+
+Appointment <|-- ConsultationAppointment
+Appointment <|-- DiagnosticAppointment
+Appointment <|-- VaccinationAppointment
+
+@enduml

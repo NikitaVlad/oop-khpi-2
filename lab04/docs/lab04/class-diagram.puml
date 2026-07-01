@@ -1,0 +1,61 @@
+@startuml
+
+class Car {
+ - id: String
+ - model: String
+ - cost: double
+ - available: boolean
+ + Car(String, String, double, boolean)
+ + Car(String, String, double)
+ + returnBack(): boolean
+ + assignCar(): boolean
+ + isFree(): boolean
+ + costPerDay(): double
+ + toString(): String
+ + equals(Object): boolean
+ + hashCode(): int
+}
+
+class PassengerCar{
+ - numOfSeats: int
+ + Passenger(String, String, String, double, boolean, int)
+ + getNumOfSeats(): int
+}
+
+class Truck{
+ - cargoCapacity: int
+ + Cargo(String, String, String, double, boolean, int)
+ + getCargoCapacity(): int
+}
+
+class Client{
+ - id: String
+ - name: String
+ - cars: int
+ + Client(String, String)
+ + getCars(): int
+ + addCar(): boolean
+ + removeCar(): boolean
+ + toString(): String
+}
+
+class Rental{
+ - car: Car
+ - client: Client
+ - start: LocalDate
+ - end: LocalDate
+ - isDone: boolean
+ + Rental(Car, Client, startDate)
+ + finish(LocalDate): boolean
+ + finish(): boolean
+ + finished(): boolean
+ + totalCost(): double
+ + toString(): String
+}
+
+Rental o--> Car: 0...n : 1
+Rental o--> Client: 0...n : 1
+Car <|-- PassengerCar
+Car <|-- Truck
+
+@enduml

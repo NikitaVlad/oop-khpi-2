@@ -1,0 +1,44 @@
+@startuml
+
+class Patient{
+ - name: String
+ + getName(): String
+ + toString(): String
+}
+
+class Prescription{
+ - name: String
+ - dose: String
+ + getName(): String
+ + getDose(): String
+ + toString(): String
+}
+
+class Visit{
+ - patient: Patient
+ - time: LocalDateTime
+ - prescription: Prescription
+ + getPatient(): Patient
+ + getTime(): LocalDateTime
+ + getPrescription(): Prescription
+ + toString(): String
+}
+
+class MedicalRegister<T>{
+ - visitsInOrder: List<Visit>
+ - visitsByID: Map<String, Visit>
+ + add(Visit): void
+ + remove(String): Visit
+ + getAllVisits(): List<Visit>
+ + size(): int
+ + isEmpty(): boolean
+ + findFirstByID(String): Visit
+ + findByDate(LocalDate): List<Visit>
+ + findByPatientName(String): List<Visit>
+}
+
+MedicalRegister *--> Visit: 1 : 0...n
+Visit o--> Patient: 0...n : 1
+Visit o--> Prescription: 0...n : 1
+
+@enduml

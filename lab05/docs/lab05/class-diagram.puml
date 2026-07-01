@@ -1,0 +1,48 @@
+@startuml
+
+class SportsEquipment{
+ - inventoryNumber: String
+ + SportsEquipment(String)
+ + getInventoryNumber(): String
+ + description(): String
+}
+
+class BallEquipment{
+ - diameter: double
+ - pressure: double
+ + BallEquipment(String, double, double)
+ + getDiameter(): double
+ + getLength(): double
+ + getPressure(): double
+ + setPressure(double): void
+ + description(): String
+}
+
+class CompetitionBall{
+ - weight: double
+ + CompetitionBall(String, double, double, double)
+ + getWeight(): double
+ + description(): String
+}
+
+class TrainingBall{
+ - material: String
+ + CompetitionBall(String, double, double, String)
+ + getMaterial(): String
+ + description(): String
+}
+
+class SmartTrainingBall{
+ - batteryUsage: double
+ + CompetitionBall(String, double, double, String, double)
+ + getBatteryUsage(): double
+ + hoursActive(int): int
+ + description(): String
+}
+
+SportsEquipment<|--BallEquipment
+BallEquipment<|--TrainingBall
+BallEquipment<|--CompetitionBall
+TrainingBall<|--SmartTrainingBall
+
+@enduml

@@ -1,0 +1,49 @@
+@startuml
+
+class MediaFileManager{
+ + saveAsText(MediaCatalog, Path): void
+ + loadFromText(Path): MediaCatalog
+ + serialize(MediaCatalog, Path): void
+ + deserialize(Path): MediaCatalog
+ + ensureParentDirectory(Path): void
+}
+
+class MediaCatalog{
+ - publications: List<MediaPublication>
+ + addPublication(MediaPublication): void
+ + getPublications(): List<MediaPublication>
+ + findByTitle(String title): Optional<MediaPublication>
+ + size(): int
+}
+
+class MediaPublication{
+ - title: String
+ - platform: String
+ - author: String
+ + getTitle(): String
+ + toTextLine(): String
+ + fromTextParts(String[]): MediaPublication
+}
+
+class NewsPost{
+ - source: String
+ + toTextLine(): String
+}
+
+class PodcastRelease{
+ - date: LocalDateTime
+ + toTextLine(): String
+}
+
+class VideoDigest{
+ - length: int
+ + toTextLine(): String
+}
+
+MediaFileManager -.> MediaCatalog
+MediaCatalog "1" *--> "0...n" MediaPublication
+MediaPublication <|-- NewsPost
+MediaPublication <|-- PodcastRelease
+MediaPublication <|-- VideoDigest
+
+@enduml
